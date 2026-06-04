@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  s1:
+    container_name: c1
+    build: .
+
+
+  s2:
+    image: nginx:alpine-slim
+    volumes:
+      - my_vol:/usr/share/nginx/html
+
+
+volumes:
+  my_vol:

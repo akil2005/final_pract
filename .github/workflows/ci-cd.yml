@@ -1,0 +1,37 @@
+name: ci-cd pipeline
+
+on:
+  push:
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: java_install
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: maven_build
+        run: mvn clean package
+
+      - name: docker_image
+        run: docker build -t img1:v1 .
+
+      - name: docker_login
+        run: |
+          echo "${{secrets.DOCKER_ID}}" | docker login -u akilesh05 --password-stdin
+
+      - name: tag
+        run: docker tag img1:v1 akilesh05/img1:v1
+
+      - name: push
+        run: docker push akilesh05/img1:v1
+
+      
