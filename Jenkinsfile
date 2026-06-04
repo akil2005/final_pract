@@ -4,7 +4,7 @@ pipeline{
     stages{
         stage('git_log'){
             steps{
-                git 'https://github.com/akil2005/final_pract'
+                bat 'git log --oneline'
             }
         }
         stage('image_pull'){
